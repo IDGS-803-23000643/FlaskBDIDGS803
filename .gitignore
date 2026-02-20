@@ -1,3 +1,7 @@
-.evn
-static 
-node_modules
+.venv/
+.env/
+node_modules/
+__pycache__/
+*.pyc
+.vscode/
+http_test.py

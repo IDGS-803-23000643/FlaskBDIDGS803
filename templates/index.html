@@ -1,9 +1,9 @@
 {% extends "layout.html" %}
-{% block content %}
+{% block container %}
 <div class="p-6">
     <div class="mb-6 flex justify-between items-center">
         <h1 class="text-3xl font-bold text-gray-800">Gestión de Alumnos</h1>
-        <a href="alumnos"
+        <a href="/Alumnos"
             class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-md">
             + Añadir Alumno
         </a>
@@ -20,35 +20,23 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
-                {% if alumnos %}
-                    {% for alumno in alumnos %}
-                    <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-900">{{ alumno.nombre }}</td>
-                        <td class="px-6 py-4">{{ alumno.apellido }}</td>
-                        <td class="px-6 py-4">{{ alumno.email }}</td>
-                        <td class="px-6 py-4">
-                            <div class="flex gap-2 justify-center">
-                                <a href="/editar/{{ alumno.id }}"
-                                    class="px-3 py-1.5 text-xs font-medium text-white bg-blue-500 rounded hover:bg-blue-600 transition">Editar</a>
-                                <a href="/detalle/{{ alumno.id }}"
-                                    class="px-3 py-1.5 text-xs font-medium text-white bg-green-500 rounded hover:bg-green-600 transition">Ver</a>
-                                <form method="POST" action="/eliminar/{{ alumno.id }}" style="display:inline;">
-                                    {{ csrf_token() }}
-                                    <button type="submit"
-                                        class="px-3 py-1.5 text-xs font-medium text-white bg-red-500 rounded hover:bg-red-600 transition"
-                                        onclick="return confirm('¿Estás seguro?')">Eliminar</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                {% else %}
-                    <tr>
-                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">
-                            No hay alumnos registrados. <a href="/crear-alumnos" class="text-blue-500 hover:text-blue-700 font-medium">Cargar datos de ejemplo</a>
-                        </td>
-                    </tr>
-                {% endif %}
+                {% for alumno in alumnos %}
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 font-medium text-gray-900">{{ alumno.nombre }}</td>
+                    <td class="px-6 py-4">{{ alumno.aPaterno }}</td>
+                    <td class="px-6 py-4">{{ alumno.email }}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex gap-2 justify-center">
+                            <a href=""
+                                class="px-3 py-1.5 text-xs font-medium text-white bg-blue-500 rounded hover:bg-blue-600 transition">Editar</a>
+                                <a href="/detalles?id={{ alumno.id }}"
+                                class="px-3 py-1.5 text-xs font-medium text-white bg-green-500 rounded hover:bg-green-600 transition">Ver</a>
+                            <a href=""
+                                class="px-3 py-1.5 text-xs font-medium text-white bg-red-500 rounded hover:bg-red-600 transition">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
             </tbody>
         </table>
     </div>
