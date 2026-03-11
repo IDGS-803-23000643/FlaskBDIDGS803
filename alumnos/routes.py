@@ -8,7 +8,7 @@ import forms
 def listado():
     form = forms.UserForm(request.form)
     alumnos_list = Alumnos.query.all()
-    return render_template("alumnos_listado.html", form=form, alumnos=alumnos_list)
+    return render_template("alumnos/alumnos_listado.html", form=form, alumnos=alumnos_list)
 
 
 @alumnos.route("/alumnos/nuevo", methods=['GET', 'POST'])
@@ -24,7 +24,7 @@ def crear():
         db.session.add(alumno)
         db.session.commit()
         return redirect(url_for('alumnos.listado'))
-    return render_template("alumnos_crear.html", form=form)
+    return render_template("alumnos/alumnos_crear.html", form=form)
 
 
 @alumnos.route("/alumnos/modificar", methods=["GET", "POST"])
@@ -51,7 +51,7 @@ def modificar():
             db.session.commit()
         return redirect(url_for('alumnos.listado'))
 
-    return render_template("alumnos_modificar.html", form=form)
+    return render_template("alumnos/alumnos_modificar.html", form=form)
 
 
 @alumnos.route("/alumnos/eliminar", methods=["GET", "POST"])
@@ -75,7 +75,7 @@ def eliminar():
             db.session.commit()
         return redirect(url_for('alumnos.listado'))
 
-    return render_template("alumnos_eliminar.html", form=form)
+    return render_template("alumnos/alumnos_eliminar.html", form=form)
 
 
 @alumnos.route("/alumnos/detalles", methods=["GET","POST"])
@@ -95,6 +95,6 @@ def detalles():
             email = alumno.email
             telefono = alumno.telefono
 
-        return render_template("alumnos_detalles.html", nombre=nombre, apellidos=apellidos, email=email, telefono=telefono)
+        return render_template("alumnos/alumnos_detalles.html", nombre=nombre, apellidos=apellidos, email=email, telefono=telefono)
 
-    return render_template("alumnos_detalles.html")
+    return render_template("alumnos/alumnos_detalles.html")
