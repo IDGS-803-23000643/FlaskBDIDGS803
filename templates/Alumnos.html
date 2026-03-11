@@ -10,13 +10,13 @@
       placeholder:text-body") }}
     </div>
     <div class="mb-5">
-      {{ macros.camposNuevos(form.aPaterno, class="bg-neutral-secondary-medium
+      {{ macros.camposNuevos(form.apellidos, class="bg-neutral-secondary-medium
       border border-default-medium text-heading text-sm rounded-base
       focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs
       placeholder:text-body") }}
     </div>
     <div class="mb-5">
-      {{ macros.camposNuevos(form.aMaterno, class="bg-neutral-secondary-medium
+      {{ macros.camposNuevos(form.telefono, class="bg-neutral-secondary-medium
       border border-default-medium text-heading text-sm rounded-base
       focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs
       placeholder:text-body") }}
@@ -27,11 +27,18 @@
       focus:border-brand block w-full px-3 py-2.5 shadow-xs
       placeholder:text-body") }}
     </div>
-    <button
-      type="submit"
-      class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
-    >
-      Submit
-    </button>
+    <div class="flex gap-2 justify-center mt-5">
+      <button
+        type="submit"
+        class="text-white bg-green-500 box-border border border-transparent hover:bg-green-600 focus:ring-4 focus:ring-green-400 shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+      >
+        Agregar
+      </button>
+      <a href="/alumno"
+        class="text-gray-800 bg-gray-300 box-border border border-transparent hover:bg-gray-400 focus:ring-4 focus:ring-gray-300 shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none inline-block"
+      >
+        Cancelar
+      </a>
+    </div>
   </form>
 {% endblock %}

@@ -1,44 +1,53 @@
-{% extends "layout.html" %}
-{% block container %}
-<div class="p-6">
-    <div class="mb-6 flex justify-between items-center">
-        <h1 class="text-3xl font-bold text-gray-800">Gestión de Alumnos</h1>
-        <a href="/Alumnos"
-            class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-md">
-            + Añadir Alumno
-        </a>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escuela - Inicio</title>
+    <!-- Bootstrap CSS para estilo rápido -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN (Requerido por el PDF) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('app.index') }}">Escuela Flask</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Navegación a las carpetas/rutas de cada tabla -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('alumno') }}">Alumnos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('maestros_route') }}">Maestros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('lista_cursos') }}">Cursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('consultas') }}">Consultas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PANTALLA GENÉRICA DE BIENVENIDA -->
+    <div class="container text-center mt-5">
+        <div class="p-5 bg-light rounded-3 shadow">
+            <h1 class="display-4">Bienvenido al Sistema Escolar</h1>
+            <p class="lead">Gestión de Alumnos, Maestros y Cursos con Flask & SQLAlchemy</p>
+            <hr class="my-4">
+            <p>Utiliza la barra de navegación superior para administrar los registros o realizar consultas de inscripciones.</p>
+            <a class="btn btn-primary btn-lg" href="{{ url_for('consultas') }}" role="button">Ir a Consultas</a>
+        </div>
     </div>
 
-    <div class="overflow-hidden rounded-lg shadow-md border border-gray-200">
-        <table class="w-full text-sm text-left text-gray-600">
-            <thead class="bg-gray-100 border-b border-gray-200">
-                <tr>
-                    <th class="px-6 py-4 font-semibold text-gray-800">Nombre</th>
-                    <th class="px-6 py-4 font-semibold text-gray-800">Apellido</th>
-                    <th class="px-6 py-4 font-semibold text-gray-800">Correo</th>
-                    <th class="px-6 py-4 font-semibold text-gray-800 text-center">Acciones</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-                {% for alumno in alumnos %}
-                <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-6 py-4 font-medium text-gray-900">{{ alumno.nombre }}</td>
-                    <td class="px-6 py-4">{{ alumno.aPaterno }}</td>
-                    <td class="px-6 py-4">{{ alumno.email }}</td>
-                    <td class="px-6 py-4">
-                        <div class="flex gap-2 justify-center">
-                            <a href=""
-                                class="px-3 py-1.5 text-xs font-medium text-white bg-blue-500 rounded hover:bg-blue-600 transition">Editar</a>
-                                <a href="/detalles?id={{ alumno.id }}"
-                                class="px-3 py-1.5 text-xs font-medium text-white bg-green-500 rounded hover:bg-green-600 transition">Ver</a>
-                            <a href=""
-                                class="px-3 py-1.5 text-xs font-medium text-white bg-red-500 rounded hover:bg-red-600 transition">Eliminar</a>
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-{% endblock %}
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
