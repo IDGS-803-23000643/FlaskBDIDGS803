@@ -3,7 +3,7 @@
 <div class="p-6">
     <div class="mb-6 flex justify-between items-center">
         <h1 class="text-3xl font-bold text-gray-800">Gestión de Maestros</h1>
-        <a href="/Maestro"
+        <a href="{{ url_for('maestros.crear') }}"
             class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-md">
             + Añadir Maestro
         </a>
@@ -30,12 +30,12 @@
                     <td class="px-6 py-4">
                         <div class="flex gap-2 justify-center items-center">
                             <div class="flex gap-1">
-                                <a href="/modificarMaestros?id={{ maestro.id }}"
+                                <a href="{{ url_for('maestros.modificar', id=maestro.id) }}"
                                     class="px-3 py-1.5 text-xs font-medium text-white bg-blue-500 rounded hover:bg-blue-600 transition">Editar</a>
-                                <a href="/detallesMaestro?id={{ maestro.id }}"
+                                <a href="{{ url_for('maestros.detalles', id=maestro.id) }}"
                                     class="px-3 py-1.5 text-xs font-medium text-white bg-green-500 rounded hover:bg-green-600 transition">Perfil</a>
                             </div>
-                            <a href="/eliminarMaestros?id={{ maestro.id }}"
+                            <a href="{{ url_for('maestros.eliminar', id=maestro.id) }}"
                                 class="px-3 py-1.5 text-xs font-medium text-white bg-red-500 rounded hover:bg-red-600 transition">Eliminar</a>
                         </div>
                     </td>

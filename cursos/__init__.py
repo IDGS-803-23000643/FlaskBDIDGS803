@@ -1,5 +1,11 @@
 from flask import Blueprint
 
-cursos = Blueprint('cursos', __name__)
+cursos = Blueprint(
+    'cursos',
+    __name__,
+    template_folder='templates',
+    static_folder='static',
+    url_prefix='/cursos'
+)
 
-from . import routes  # noqa: E402,F401
+from . import routes

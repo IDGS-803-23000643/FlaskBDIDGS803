@@ -10,12 +10,12 @@ def _maestro_choices():
 
 
 @cursos.route("/cursos")
-def listado():
+def listado_cursos():
     cursos_list = Cursos.query.all()
     return render_template("cursos/listado_cursos.html", cursos=cursos_list)
 
 
-@cursos.route("/cursos/nuevo", methods=["GET", "POST"])
+@cursos.route("/nuevo", methods=["GET", "POST"])
 def crear():
     form = forms.CursoForm(request.form)
     form.maestro_id.choices = _maestro_choices()
@@ -28,12 +28,12 @@ def crear():
         )
         db.session.add(curso)
         db.session.commit()
-        return redirect(url_for('cursos.listado'))
+        return redirect(url_for('cursos.listado_cursos'))
 
-    return render_template("cursos/crear.html", form=form)
+    return render_template("cursos/cursos_crear.html", form=form)
 
 
-@cursos.route("/cursos/modificar", methods=["GET", "POST"])
+@cursos.route("/modificar", methods=["GET", "POST"])
 def modificar():
     form = forms.CursoForm(request.form)
     form.maestro_id.choices = _maestro_choices()
@@ -54,12 +54,12 @@ def modificar():
             curso.descripcion = form.descripcion.data
             curso.maestro_id = form.maestro_id.data
             db.session.commit()
-        return redirect(url_for('cursos.listado'))
+        return redirect(url_for('cursos.listado_cursos'))
 
-    return render_template("cursos/modificar.html", form=form)
+    return render_template("cursos/cursos_modificar.html", form=form)
 
 
-@cursos.route("/cursos/eliminar", methods=["GET", "POST"])
+@cursos.route("/eliminar", methods=["GET", "POST"])
 def eliminar():
     form = forms.CursoForm(request.form)
     form.maestro_id.choices = _maestro_choices()
@@ -78,12 +78,12 @@ def eliminar():
         if curso:
             db.session.delete(curso)
             db.session.commit()
-        return redirect(url_for('cursos.listado'))
+        return redirect(url_for('cursos.listado_cursos'))
 
-    return render_template("cursos/eliminar.html", form=form)
+    return render_template("cursos/cursos_eliminar.html", form=form)
 
 
-@cursos.route("/cursos/detalles", methods=["GET"])
+@cursos.route("/detalles", methods=["GET"])
 def detalles():
     curso = None
     id = request.args.get('id')
@@ -92,4 +92,4 @@ def detalles():
     if not curso:
         flash("Curso no encontrado", "warning")
 
-    return render_template("cursos/detalles.html", curso=curso)
+    return render_template("cursos/cursos_detalles.html", curso=curso)

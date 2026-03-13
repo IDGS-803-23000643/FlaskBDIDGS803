@@ -1,14 +1,14 @@
 from wtforms import EmailField, Form, StringField, HiddenField, SelectField, TextAreaField
 from wtforms.validators import DataRequired, Email
 
+# ✅ NO importar nada de app.py
 
 class UserForm(Form):
     id = HiddenField('ID')
     nombre = StringField('Nombre', validators=[DataRequired(message="El nombre es requerido")])
     apellidos = StringField('Apellidos', validators=[DataRequired(message="Los apellidos son requeridos")])
-    telefono = StringField('TelÃ©fono', validators=[DataRequired(message="El telÃ©fono es requerido")])
-    email = EmailField('Email', validators=[DataRequired(message="El email es requerido"), Email(message="El email no es vÃ¡lido")])
-    # field used by maestros
+    telefono = StringField('Teléfono', validators=[DataRequired(message="El teléfono es requerido")])
+    email = EmailField('Email', validators=[DataRequired(message="El email es requerido"), Email(message="El email no es válido")])
     especialidad = StringField('Especialidad')
 
 
@@ -17,13 +17,13 @@ class MaestroForm(Form):
     nombre = StringField('Nombre', validators=[DataRequired(message="El nombre es requerido")])
     apellidos = StringField('Apellidos', validators=[DataRequired(message="Los apellidos son requeridos")])
     especialidad = StringField('Especialidad', validators=[DataRequired(message="La especialidad es requerida")])
-    email = EmailField('Email', validators=[DataRequired(message="El email es requerido"), Email(message="El email no es vÃ¡lido")])
+    email = EmailField('Email', validators=[DataRequired(message="El email es requerido"), Email(message="El email no es válido")])
 
 
 class CursoForm(Form):
     id = HiddenField('ID')
     nombre = StringField('Nombre', validators=[DataRequired(message="El nombre es requerido")])
-    descripcion = TextAreaField('DescripciÃ³n')
+    descripcion = TextAreaField('Descripción')
     maestro_id = SelectField('Maestro', coerce=int, validators=[DataRequired(message="El maestro es requerido")])
 
 

@@ -1,53 +1,92 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escuela - Inicio</title>
-    <!-- Bootstrap CSS para estilo rápido -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+{% extends "layout.html" %}
+{% block container %}
 
-    <!-- BARRA DE NAVEGACIÓN (Requerido por el PDF) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url_for('app.index') }}">Escuela Flask</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <!-- Navegación a las carpetas/rutas de cada tabla -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('alumno') }}">Alumnos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('maestros_route') }}">Maestros</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('lista_cursos') }}">Cursos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('consultas') }}">Consultas</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <!-- PANTALLA GENÉRICA DE BIENVENIDA -->
-    <div class="container text-center mt-5">
-        <div class="p-5 bg-light rounded-3 shadow">
-            <h1 class="display-4">Bienvenido al Sistema Escolar</h1>
-            <p class="lead">Gestión de Alumnos, Maestros y Cursos con Flask & SQLAlchemy</p>
-            <hr class="my-4">
-            <p>Utiliza la barra de navegación superior para administrar los registros o realizar consultas de inscripciones.</p>
-            <a class="btn btn-primary btn-lg" href="{{ url_for('consultas') }}" role="button">Ir a Consultas</a>
+<div class="flex flex-col gap-6 mb-8">
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-blue-500 flex items-center gap-6">
+        <svg class="w-14 h-14 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 
+                   6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 
+                   6h.01M5 20h14a2 2 0 002-2V8a2 
+                   2 0 00-2-2H5a2 2 0 00-2 2v10a2 
+                   2 0 002 2z">
+            </path>
+        </svg>
+        <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-1">Maestros</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Gestiona la información de los profesores</p>
+            <a href="{{ url_for('maestros.listado_maestros') }}"
+               class="inline-block bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">
+                Ver Maestros →
+            </a>
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-green-500 flex items-center gap-6">
+        <svg class="w-14 h-14 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 
+                   21H3v-1a6 6 0 0112 0v1zm0 
+                   0h6v-1a6 6 0 00-9-5.197M13 
+                   7a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+        </svg>
+        <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-1">Alumnos</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Administra los datos de los estudiantes</p>
+            <a href="{{ url_for('alumnos.listado_alumnos') }}"
+               class="inline-block bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition-colors text-sm font-medium">
+                Ver Alumnos →
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-purple-500 flex items-center gap-6">
+        <svg class="w-14 h-14 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 
+                   9.246 5 7.5 5S4.168 5.477 3 
+                   6.253v13C4.168 18.477 5.754 
+                   18 7.5 18s3.332.477 4.5 
+                   1.253m0-13C13.168 5.477 
+                   14.754 5 16.5 5c1.747 0 
+                   3.332.477 4.5 1.253v13C19.832 
+                   18.477 18.247 18 16.5 
+                   18c-1.746 0-3.332.477-4.5 
+                   1.253">
+            </path>
+        </svg>
+        <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-1">Cursos</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Controla los cursos disponibles</p>
+            <a href="{{ url_for('cursos.listado_cursos') }}"
+               class="inline-block bg-purple-600 text-white px-5 py-2 rounded-lg hover:bg-purple-700 transition-colors text-sm font-medium">
+                Ver Cursos →
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-orange-500 flex items-center gap-6">
+        <svg class="w-14 h-14 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 
+                   11-14 0 7 7 0 0114 0zM10 
+                   7v3m0 0v3m0-3h3m-3 
+                   0H7">
+            </path>
+        </svg>
+        <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-1">Inscripciones</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Consultas sobre inscripciones</p>
+            <a href="{{ url_for('inscripciones.listado_inscripciones') }}"
+               class="inline-block bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition-colors text-sm font-medium">
+                Ver Incripciones→
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

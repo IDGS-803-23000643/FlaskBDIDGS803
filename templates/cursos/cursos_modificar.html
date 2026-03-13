@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+<div class="max-w-2xl mx-auto mt-8 p-6 bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">✏️ Editar Curso</h2>
+    
+    <form action="" method="POST" novalidate>
+        {{ form.csrf_token }}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        {{ form.id(type="hidden") }}
+        
+        <div class="mb-5">
+            {{ macros.camposNuevos(form.nombre, class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body") }}
+        </div>
+        
+        <div class="mb-5">
+            {{ macros.camposNuevos(form.descripcion, class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body") }}
+        </div>
+        
+        <div class="mb-5">
+            {{ macros.camposNuevos(form.maestro_id, class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body") }}
+        </div>
+        
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="submit"
+                class="text-white bg-blue-500 box-border border border-transparent hover:bg-blue-600 focus:ring-4 focus:ring-blue-400 shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                Actualizar
+            </button>
+            <a href="{{ url_for('cursos.listado_cursos') }}"
+                class="text-gray-800 bg-gray-300 box-border border border-transparent hover:bg-gray-400 focus:ring-4 focus:ring-gray-300 shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none inline-block">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

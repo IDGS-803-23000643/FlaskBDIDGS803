@@ -6,22 +6,48 @@ import forms
 
 
 def _alumno_choices():
+    """Obtiene lista de alumnos para el select del formulario"""
     alumnos_list = Alumnos.query.all()
-    return [(a.id, f"{a.nombre} {a.apellidos}") for a in alumnos_list]
+    return [(a.id, f"{a.nombre} {a.apellidos}") for a in alumnos_list]  # ✅ Corregido
 
 
 def _curso_choices():
+    """Obtiene lista de cursos para el select del formulario"""
     cursos_list = Cursos.query.all()
     return [(c.id, c.nombre) for c in cursos_list]
 
 
-@inscripciones.route("/inscripciones", methods=["GET", "POST"])
-def listado():
+@inscripciones.route("/")
+def listado_inscripciones():
+    cursos = Cursos.query.all()
+    inscripciones = Inscripcion.query.all()
+    
+    return render_template(
+        "inscripciones/listado.html",
+        cursos=cursos,
+        inscripciones=inscripciones
+    )
+
+
+@inscripciones.route("/ver_curso/<int:curso_id>")
+def ver_curso(curso_id):
+    curso = Cursos.query.get_or_404(curso_id)
+    alumnos = curso.alumnos
+    
+    return render_template(
+        "inscripciones/ver_curso.html",
+        curso=curso,
+        alumnos=alumnos
+    )
+
+
+@inscripciones.route("/crear", methods=["GET", "POST"])
+def crear():
     form = forms.InscripcionForm(request.form)
     form.alumno_id.choices = _alumno_choices()
     form.curso_id.choices = _curso_choices()
 
-    if request.method == "POST":
+    if request.method == "POST" and form.validate():
         inscripcion = Inscripcion(
             alumno_id=form.alumno_id.data,
             curso_id=form.curso_id.data,
@@ -29,50 +55,61 @@ def listado():
         db.session.add(inscripcion)
         try:
             db.session.commit()
-            flash("InscripciÃ³n creada", "success")
+            flash("Inscripción creada", "success")
         except IntegrityError:
             db.session.rollback()
-            flash("La inscripciÃ³n ya existe", "warning")
-        return redirect(url_for('inscripciones.listado'))
+            flash("La inscripción ya existe", "warning")
+        return redirect(url_for('inscripciones.listado_inscripciones'))
 
-    inscripciones_list = Inscripcion.query.all()
+    return render_template("inscripciones/crear.html", form=form)
 
-    curso_id = request.args.get('curso_id', type=int)
-    alumno_id = request.args.get('alumno_id', type=int)
-    alumnos_en_curso = []
-    cursos_de_alumno = []
-    selected_curso = None
-    selected_alumno = None
 
-    if curso_id:
-        selected_curso = Cursos.query.get(curso_id)
-        if selected_curso:
-            alumnos_en_curso = selected_curso.alumnos
+@inscripciones.route("/agregar_alumno/<int:curso_id>", methods=["GET", "POST"])
+def agregar_alumno(curso_id):
+    form = forms.InscripcionForm(request.form)  # ✅ Cambiado de UserForm a InscripcionForm
+    form.alumno_id.choices = _alumno_choices()
+    form.curso_id.choices = _curso_choices()
 
-    if alumno_id:
-        selected_alumno = Alumnos.query.get(alumno_id)
-        if selected_alumno:
-            cursos_de_alumno = selected_alumno.cursos
+    curso = Cursos.query.get_or_404(curso_id)
+
+    if request.method == "POST" and form.validate():
+        inscripcion = Inscripcion(
+            alumno_id=form.alumno_id.data,
+            curso_id=curso_id,
+        )
+        db.session.add(inscripcion)
+        try:
+            db.session.commit()
+            flash("Alumno inscrito al curso", "success")
+        except IntegrityError:
+            db.session.rollback()
+            flash("El alumno ya está inscrito en este curso", "warning")
+        return redirect(url_for('inscripciones.ver_curso', curso_id=curso_id))
+
+    form.curso_id.data = curso_id
 
     return render_template(
-        "inscripciones/listado.html",
+        "inscripciones/agregar_alumno.html",
         form=form,
-        inscripciones=inscripciones_list,
-        alumnos_en_curso=alumnos_en_curso,
-        cursos_de_alumno=cursos_de_alumno,
-        alumnos=Alumnos.query.all(),
-        cursos=Cursos.query.all(),
-        selected_curso=selected_curso,
-        selected_alumno=selected_alumno,
+        curso=curso
     )
 
 
-@inscripciones.route("/inscripciones/eliminar", methods=["GET"])
+@inscripciones.route("/eliminar")
 def eliminar():
-    id = request.args.get('id')
-    ins = Inscripcion.query.get(id)
-    if ins:
-        db.session.delete(ins)
-        db.session.commit()
-        flash("InscripciÃ³n eliminada", "success")
-    return redirect(url_for('inscripciones.listado'))
+    curso_id = request.args.get('curso_id', type=int)
+    alumno_id = request.args.get('alumno_id', type=int)
+
+    if curso_id and alumno_id:
+        inscripcion = Inscripcion.query.filter_by(
+            curso_id=curso_id,
+            alumno_id=alumno_id
+        ).first()
+        if inscripcion:
+            db.session.delete(inscripcion)
+            db.session.commit()
+            flash("Alumno eliminado del curso", "success")
+
+    if curso_id:
+        return redirect(url_for('inscripciones.ver_curso', curso_id=curso_id))
+    return redirect(url_for('inscripciones.listado_inscripciones'))

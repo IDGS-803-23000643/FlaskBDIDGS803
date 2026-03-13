@@ -5,13 +5,13 @@ import forms
 
 
 @alumnos.route("/alumnos")
-def listado():
+def listado_alumnos():
     form = forms.UserForm(request.form)
     alumnos_list = Alumnos.query.all()
     return render_template("alumnos/alumnos_listado.html", form=form, alumnos=alumnos_list)
 
 
-@alumnos.route("/alumnos/nuevo", methods=['GET', 'POST'])
+@alumnos.route("/nuevo", methods=['GET', 'POST'])
 def crear():
     form = forms.UserForm(request.form)
     if request.method == 'POST':
@@ -23,11 +23,11 @@ def crear():
         )
         db.session.add(alumno)
         db.session.commit()
-        return redirect(url_for('alumnos.listado'))
+        return redirect(url_for('alumnos.listado_alumnos'))
     return render_template("alumnos/alumnos_crear.html", form=form)
 
 
-@alumnos.route("/alumnos/modificar", methods=["GET", "POST"])
+@alumnos.route("/modificar", methods=["GET", "POST"])
 def modificar():
     form = forms.UserForm(request.form)
     id = request.args.get('id')
@@ -49,12 +49,12 @@ def modificar():
             alumno.telefono = form.telefono.data
             alumno.email = form.email.data
             db.session.commit()
-        return redirect(url_for('alumnos.listado'))
+        return redirect(url_for('alumnos.listado_alumnos'))
 
     return render_template("alumnos/alumnos_modificar.html", form=form)
 
 
-@alumnos.route("/alumnos/eliminar", methods=["GET", "POST"])
+@alumnos.route("/eliminar", methods=["GET", "POST"])
 def eliminar():
     form = forms.UserForm(request.form)
     id = request.args.get('id')
@@ -73,12 +73,12 @@ def eliminar():
         if alumno:
             db.session.delete(alumno)
             db.session.commit()
-        return redirect(url_for('alumnos.listado'))
+        return redirect(url_for('alumnos.listado_alumnos'))
 
     return render_template("alumnos/alumnos_eliminar.html", form=form)
 
 
-@alumnos.route("/alumnos/detalles", methods=["GET","POST"])
+@alumnos.route("/detalles", methods=["GET","POST"])
 def detalles():
     nombre = ""
     apellidos = ""
@@ -97,4 +97,4 @@ def detalles():
 
         return render_template("alumnos/alumnos_detalles.html", nombre=nombre, apellidos=apellidos, email=email, telefono=telefono)
 
-    return render_template("alumnos/alumnos_detalles.html")
+    return render_template("/alumnos_detalles.html")
